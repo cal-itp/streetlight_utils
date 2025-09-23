@@ -8,7 +8,6 @@ dotenv.load_dotenv("example_dotenv")
 # Get streetlight authentication info
 with open(os.getenv("STREETLIGHT_KEY_PATH")) as f:
     streetlight_key = f.read()
-streetlight_email = os.getenv("STREETLIGHT_EMAIL")
 
 # Define target analysis to get
 target_analysis_metric = "network_performance_seg_metrics"
