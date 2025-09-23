@@ -21,27 +21,27 @@ Streetlight provides data about traffic volumes, speeds, and other roadway perfo
 
 ***
 
-## Using the StreetLight Network Performance Tool
-- To obtain metrics such as traffic volumes, speeds, Vehicle Miles Traveled (VMT), or congestion data from 2019 through the most recent available year (currently 2023), we use the StreetLight Network Performance Tool.
+## Usage Example: Using the StreetLight Network Performance Tool
+- To obtain metrics such as traffic volumes, speeds, Vehicle Miles Traveled (VMT), or congestion data, we use the StreetLight Network Performance Tool.
 - To customize your analysis, such as modifying metrics, date ranges, travel modes, or output types, you can update or create parameter functions in network_performance.py (e.g., modifying `get_all_vehicles_network_performance_params`). For detailed customization options, refer to the [StreetLight API Guide](https://developer.streetlightdata.com/docs/intro-to-the-insight-web-api).
 
 
 
 ### Defining Zones for Metrics
 
-- Zones are defined directly within the StreetLight platform under the Zones section [StreetLight Zones](https://insight.streetlightdata.com/zones). Create new zone sets and add the road segments relevant to your analysis.  Eg: For ZEV metrics we define zones by selecting the road segments (ideally primary road) nearest to charger locations. Different analyses may have different requirements, but for `Network Performance analyses`, the `"Road Classification"` options should be configured to exclude `"Service"` and `"Unclassified"` roads. Additionally, the `"Split Segment Length By"` option should be set to `"Residential Intersections"`
+- Zones are defined directly within the StreetLight platform under the Zones section [StreetLight Zones](https://insight.streetlightdata.com/zones). Create new zone sets and add the road segments relevant to your analysis.  Eg: For ZEV metrics we define zones by selecting the road segments (ideally primary road) nearest to charger locations. Different analyses may have different requirements, but for `Network Performance analyses`, the `"Road Classification"` options should be configured to exclude `"Service"` and `"Unclassified"` roads. Additionally, the `"Split Segment Length By"` option should be set to `"Residential Intersections"`. If this is not set correctly for all segments, Streetlight may skip segments in the output without warning.
 
 
 
-### Setting Up the API
-- After defining zones and updating your analysis parameters in network_performance.py, obtain your StreetLight API key and save it in a file named `STREETLIGHT_KEY` located in `csis-metrics/project_prioritization/metrics/`. This file should contain only the API key. For implementation details, see the [Proof of Concept PR](https://github.com/cal-itp/csis-metrics/pull/190).
-- An example notebook to initiate StreetLight analyses is provided in the metrics folder. In the second cell of `streetlight_initiate.ipynb`, set your StreetLight user email as an environment variable.
-- In the third cell of the notebook, define your project names along with their corresponding zone sets. Ensure that each project name is unique to avoid conflicts during analysis execution.
+### Authenticating to the API
+- Obtain an API key and store it outside version control following the [API Key Instructions](./dot_api_access.md)
+- Most functions require either / both of your Streetlight API key and the email associated with your Streetlight account. In the example code, we use a dotenv file to store this.
 
 
 ### Running the Analyses
-- Run the `streetlight_initiate.ipynb` notebook to initiate analyses for your desired vehicle types (e.g., “all vehicles” and “truck” volumes) using the Network Performance Tool.
+- Use the functions in `run_analysis.py` to initiate an analysis. 
 - Example Code:
+
 ```
 streetlight_utils.run_and_wait_for_all_vehicles_network_performance(
     streetlight_key=streetlight_key,
@@ -51,12 +51,19 @@ streetlight_utils.run_and_wait_for_all_vehicles_network_performance(
 )
 ```
 
-- The notebook will trigger the analysis jobs on StreetLight’s platform. After initiation, you can safely stop the notebook, it does not need to remain running for analyses to complete.
+- These functions will trigger the analysis jobs on StreetLight’s platform. After initiation, you can safely stop the notebook, it does not need to remain running for analyses to complete.
 - Track the progress and status of your analyses directly in the StreetLight Analyses Platform.
 
 
 ### Export and Process Results
-- After analyses are complete, create a mapping of project analysis names to their respective output file names and specify the `Google Cloud Storage folder` path for saving the results.
-- Use the `save_analysis_response_to_gcs` function from `streetlight_utils`, supplying your StreetLight API key, GCS path, desired metrics, analysis names, and output file names to export and save the results as CSV files. For implementation examples, see Cell 4 in the `zev_aadt_testing.ipynb` notebook.
-- One important note is that the `desired_metrics` parameter varies depending on the specific StreetLight tool being used. For example, when running a `Network Performance analysis`, you would specify `"network_performance_seg_metrics"` as the desired metrics. These metric identifiers can be found in the filenames of analysis result files downloaded from the StreetLight web platform. For instance, a file might be named `"1958923_ZEV_AADT_Truck_Sample_Analysis_network_performance_seg_metrics.csv"`, where the portion `"network_performance_seg_metrics"` indicates the appropriate value to use for the desired_metrics parameter.
+- After analyses are complete, you can download the analysis and save it locally, to GCS, or to another file.
+- Example Code:
 
+```
+response = streetlight_utils.get_analysis_response(
+    streetlight_key=streetlight_key,
+    metric=target_analysis_metric,
+    name=target_analysis_name
+)
+response.to_csv(f"./example_output/{target_analysis_name}.csv")
+```
