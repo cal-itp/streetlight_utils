@@ -52,7 +52,7 @@ streetlight_utils.run_and_wait_for_all_vehicles_network_performance(
 ```
 
 - These functions will trigger the analysis jobs on StreetLight’s platform. After initiation, you can safely stop the notebook, it does not need to remain running for analyses to complete.
-- Track the progress and status of your analyses directly in the StreetLight Analyses Platform.
+- Track the progress and status of your analyses directly in the StreetLight Insight UI.
 
 
 ### Export and Process Results
