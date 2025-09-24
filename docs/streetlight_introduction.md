@@ -9,7 +9,7 @@ Streetlight provides data about traffic volumes, speeds, and other roadway perfo
  
 
 ## Streetlight_utils
-- We have built the `streetlight_utils` as a collection of reusable functions designed to initiate various types of analyses via the StreetLight API. This workflow enables automated, scalable execution of analyses, allowing users to submit and manage jobs programmatically and in batches. The utilities handle rate limits, API retries, and status polling to ensure smooth and reliable interactions. They also simplify retrieving and storing results, eliminating the need to manually use the web app. 
+- We have built the `streetlight_utils` as a collection of reusable functions designed to initiate various types of analyses via the StreetLight API. This workflow enables automated, scalable execution of analyses, allowing users to submit and manage jobs programmatically and in batches. The utilities reduce the need to run analyses manually using the web app, improving reproducibility and reducing manual work when running batches of analyses.
 - Additionally, users can quickly switch between vehicle types and zone sets for flexible and customizable analyses. Currently, the utilities focus on supporting `Network Performance analyses`, but the modular structure makes it easy to extend and add support for other StreetLight InSight product types as needed. Below are the key components of `streetlight_utils`:
 
 
@@ -22,14 +22,14 @@ Streetlight provides data about traffic volumes, speeds, and other roadway perfo
 ***
 
 ## Usage Example: Using the StreetLight Network Performance Tool
-- To obtain metrics such as traffic volumes, speeds, Vehicle Miles Traveled (VMT), or congestion data, we use the StreetLight Network Performance Tool.
+- To obtain metrics such as traffic volumes, speeds, Vehicle Miles Traveled (VMT), or congestion data, we use the StreetLight Network Performance Tool. This tool provides metrics over a flexible set of corridors, and is associated with the newest data, especially for trucks.
 - To customize your analysis, such as modifying metrics, date ranges, travel modes, or output types, you can update or create parameter functions in network_performance.py (e.g., modifying `get_all_vehicles_network_performance_params`). For detailed customization options, refer to the [StreetLight API Guide](https://developer.streetlightdata.com/docs/intro-to-the-insight-web-api).
 
 
 
 ### Defining Zones for Metrics
 
-- Zones are defined directly within the StreetLight platform under the Zones section [StreetLight Zones](https://insight.streetlightdata.com/zones). Create new zone sets and add the road segments relevant to your analysis.  Eg: For ZEV metrics we define zones by selecting the road segments (ideally primary road) nearest to charger locations. Different analyses may have different requirements, but for `Network Performance analyses`, the `"Road Classification"` options should be configured to exclude `"Service"` and `"Unclassified"` roads. Additionally, the `"Split Segment Length By"` option should be set to `"Residential Intersections"`. If this is not set correctly for all segments, Streetlight may skip segments in the output without warning.
+- Zones are defined directly within the StreetLight platform under the Zones section [StreetLight Zones](https://insight.streetlightdata.com/zones). Create new zone sets and add the road segments relevant to your analysis.  Eg: For ZEV metric exploration, we define zones by selecting the road segments (ideally primary road) nearest to charger locations. Different analyses may have different requirements, but for `Network Performance analyses`, the `"Road Classification"` options should be configured to exclude `"Service"` and `"Unclassified"` roads. Additionally, the `"Split Segment Length By"` option should be set to `"Residential Intersections"`. If this is not set correctly for all segments, Streetlight may skip segments in the output without warning.
 
 
 

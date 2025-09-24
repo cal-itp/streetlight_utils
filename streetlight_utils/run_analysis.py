@@ -49,7 +49,7 @@ def make_analysis_requests(
     """
     Make analysis requests for each element of a list of parameters.
     Returns a list of responses from the request, with _status_code indicating the status.
-    Prints any non 200/201 responses received.
+    Prints any non 200/201 responses received, since these indicate an error.
     
     Params:
     streetlight_key: A Streetlight API key.
