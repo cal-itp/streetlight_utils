@@ -1,0 +1,25 @@
+import dotenv
+import os
+import streetlight_utils
+
+# Get environment variables
+dotenv.load_dotenv("example_dotenv")
+
+# Get streetlight authentication info
+with open(os.getenv("STREETLIGHT_KEY_PATH")) as f:
+    streetlight_key = f.read()
+
+# Define target analysis to get
+target_analysis_metric = "network_performance_seg_metrics"
+target_analysis_name = "EXAMPLE CODE ANALYSIS_All_Vehicles_AGPS"
+
+print("Ready to save files")
+
+# Get analysis
+response = streetlight_utils.get_analysis_response(
+    streetlight_key=streetlight_key,
+    metric=target_analysis_metric,
+    name=target_analysis_name
+)
+response.to_csv(f"./example_output/{target_analysis_name}.csv")
+print("Saved files")
