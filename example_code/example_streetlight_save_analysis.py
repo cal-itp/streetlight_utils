@@ -9,9 +9,10 @@ dotenv.load_dotenv("example_dotenv")
 with open(os.getenv("STREETLIGHT_KEY_PATH")) as f:
     streetlight_key = f.read()
 
-# Define target analysis to get
+# Define target metric table from Streetlight
 target_analysis_metric = "network_performance_seg_metrics"
-target_analysis_name = "EXAMPLE CODE ANALYSIS_All_Vehicles_AGPS"
+# Define target analysis name from Streetlight - should match the name of an analysis initiated using the API
+target_analysis_name = "your name here"
 
 print("Ready to save files")
 
